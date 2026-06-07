@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adult Care Nursing II – Procedure Reference Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --teal: #0d7c7c;
+    --teal-light: #13a8a8;
+    --gold: #c9963a;
+    --gold-light: #e8b84b;
+    --cream: #f8f4ee;
+    --white: #ffffff;
+    --slate: #2c3e50;
+    --mist: #e8edf2;
+    --red-accent: #c0392b;
+    --green-accent: #1a6b3a;
+    --purple-accent: #6c3483;
+    --section-bg1: #f0f7f7;
+    --section-bg2: #fdf6ee;
+    --section-bg3: #f0f4fa;
+    --section-bg4: #f5f0f8;
+    --section-bg5: #f0f7f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--navy);
+    color: var(--slate);
+    min-height: 100vh;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #0a1628 0%, #0d3d5c 50%, #0a1628 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(13,124,124,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(201,150,58,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cover-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .cover-badge {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white;
+    font-family: 'Fira Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.1;
+    position: relative; z-index: 1;
+    max-width: 900px;
+  }
+  .cover-title span { color: var(--gold-light); }
+  .cover-subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .cover-divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    margin: 32px auto;
+    position: relative; z-index: 1;
+  }
+  .cover-toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 8px;
+    position: relative; z-index: 1;
+  }
+  .toc-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .toc-item:hover { background: rgba(255,255,255,0.12); border-color: var(--teal-light); transform: translateY(-2px); }
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold-light);
+    min-width: 36px;
+    line-height: 1;
+  }
+  .toc-label { font-size: 13px; font-weight: 600; line-height: 1.4; }
+
+  /* ── PROCEDURE PAGE ── */
+  .procedure {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  .proc-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 3px solid;
+  }
+  .proc-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 96px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.15;
+  }
+  .proc-meta {}
+  .proc-tag {
+    font-family: 'Fira Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .proc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  /* Info boxes */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 768px) { .info-grid { grid-template-columns: 1fr; } }
+
+  .info-box {
+    border-radius: 12px;
+    padding: 24px 28px;
+    border-left: 5px solid;
+  }
+  .info-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-box ul { list-style: none; }
+  .info-box ul li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .info-box ul li:last-child { border-bottom: none; }
+  .info-box ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 8px;
+  }
+
+  /* Steps table */
+  .steps-section { margin-bottom: 40px; }
+  .steps-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .steps-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.15;
+  }
+
+  .phase-block { margin-bottom: 32px; }
+  .phase-label {
+    font-family: 'Fira Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 4px 4px 0 0;
+    display: inline-block;
+    font-weight: 500;
+  }
+
+  .steps-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 0 12px 12px 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  .steps-table th {
+    padding: 14px 20px;
+    font-family: 'Fira Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: left;
+    font-weight: 500;
+  }
+  .steps-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .steps-table tr:last-child td { border-bottom: none; }
+  .steps-table tbody tr:hover { filter: brightness(0.97); }
+  .step-num {
+    font-family: 'Fira Mono', monospace;
+    font-weight: 500;
+    font-size: 12px;
+    white-space: nowrap;
+    width: 40px;
+  }
+  .step-action { width: 50%; font-weight: 400; }
+  .step-rationale { font-size: 13px; font-style: italic; color: #555; }
+
+  /* Documentation box */
+  .doc-box {
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .doc-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .doc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+    list-style: none;
+  }
+  .doc-list li {
+    background: rgba(255,255,255,0.6);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .doc-list li::before { content: '📝'; font-size: 14px; }
+
+  /* Page separator */
+  .page-sep {
+    background: var(--navy);
+    padding: 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.3);
+    font-family: 'Fira Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+  }
+
+  /* ─── PROCEDURE THEMES ─── */
+  /* 1 Burn Dressing */
+  .theme-burn { background: var(--section-bg1); }
+  .theme-burn .proc-header { border-color: #d35400; }
+  .theme-burn .proc-number { color: #d35400; }
+  .theme-burn .proc-tag { background: #fdebd0; color: #d35400; }
+  .theme-burn .proc-title { color: #7b2d00; }
+  .theme-burn .phase-label { background: #fdebd0; color: #d35400; }
+  .theme-burn .steps-table th { background: #d35400; color: white; }
+  .theme-burn .steps-table tbody tr:nth-child(odd) { background: #fef9f5; }
+  .theme-burn .steps-table tbody tr:nth-child(even) { background: #fdebd0; }
+  .theme-burn .info-box { border-color: #d35400; background: #fef9f5; }
+  .theme-burn .info-box h3 { color: #d35400; }
+  .theme-burn .info-box ul li::before { color: #d35400; }
+  .theme-burn .steps-title { color: #7b2d00; }
+  .theme-burn .doc-box { background: #fdebd0; border: 1px solid #e59866; }
+  .theme-burn .doc-box h3 { color: #7b2d00; }
+
+  /* 2 Male Catheter Insertion */
+  .theme-cath-in { background: var(--section-bg3); }
+  .theme-cath-in .proc-header { border-color: #1565c0; }
+  .theme-cath-in .proc-number { color: #1565c0; }
+  .theme-cath-in .proc-tag { background: #e3f2fd; color: #1565c0; }
+  .theme-cath-in .proc-title { color: #0d3b7a; }
+  .theme-cath-in .phase-label { background: #bbdefb; color: #1565c0; }
+  .theme-cath-in .steps-table th { background: #1565c0; color: white; }
+  .theme-cath-in .steps-table tbody tr:nth-child(odd) { background: #f5faff; }
+  .theme-cath-in .steps-table tbody tr:nth-child(even) { background: #e3f2fd; }
+  .theme-cath-in .info-box { border-color: #1565c0; background: #f0f7ff; }
+  .theme-cath-in .info-box h3 { color: #1565c0; }
+  .theme-cath-in .info-box ul li::before { color: #1565c0; }
+  .theme-cath-in .steps-title { color: #0d3b7a; }
+  .theme-cath-in .doc-box { background: #e3f2fd; border: 1px solid #90caf9; }
+  .theme-cath-in .doc-box h3 { color: #0d3b7a; }
+
+  /* 3 Male Catheter Removal */
+  .theme-cath-rm { background: #f5f0ff; }
+  .theme-cath-rm .proc-header { border-color: #6c3483; }
+  .theme-cath-rm .proc-number { color: #6c3483; }
+  .theme-cath-rm .proc-tag { background: #e8daef; color: #6c3483; }
+  .theme-cath-rm .proc-title { color: #4a235a; }
+  .theme-cath-rm .phase-label { background: #e8daef; color: #6c3483; }
+  .theme-cath-rm .steps-table th { background: #6c3483; color: white; }
+  .theme-cath-rm .steps-table tbody tr:nth-child(odd) { background: #faf5ff; }
+  .theme-cath-rm .steps-table tbody tr:nth-child(even) { background: #e8daef; }
+  .theme-cath-rm .info-box { border-color: #6c3483; background: #faf5ff; }
+  .theme-cath-rm .info-box h3 { color: #6c3483; }
+  .theme-cath-rm .info-box ul li::before { color: #6c3483; }
+  .theme-cath-rm .steps-title { color: #4a235a; }
+  .theme-cath-rm .doc-box { background: #e8daef; border: 1px solid #bb8fce; }
+  .theme-cath-rm .doc-box h3 { color: #4a235a; }
+
+  /* 4 Diabetic Foot */
+  .theme-foot { background: var(--section-bg2); }
+  .theme-foot .proc-header { border-color: #1a6b3a; }
+  .theme-foot .proc-number { color: #1a6b3a; }
+  .theme-foot .proc-tag { background: #d5f5e3; color: #1a6b3a; }
+  .theme-foot .proc-title { color: #0d3320; }
+  .theme-foot .phase-label { background: #d5f5e3; color: #1a6b3a; }
+  .theme-foot .steps-table th { background: #1a6b3a; color: white; }
+  .theme-foot .steps-table tbody tr:nth-child(odd) { background: #f0faf4; }
+  .theme-foot .steps-table tbody tr:nth-child(even) { background: #d5f5e3; }
+  .theme-foot .info-box { border-color: #1a6b3a; background: #f0faf4; }
+  .theme-foot .info-box h3 { color: #1a6b3a; }
+  .theme-foot .info-box ul li::before { color: #1a6b3a; }
+  .theme-foot .steps-title { color: #0d3320; }
+  .theme-foot .doc-box { background: #d5f5e3; border: 1px solid #82e0aa; }
+  .theme-foot .doc-box h3 { color: #0d3320; }
+
+  /* 5 Amputation/Residual Limb */
+  .theme-amp { background: #fff8f0; }
+  .theme-amp .proc-header { border-color: #b7770d; }
+  .theme-amp .proc-number { color: #b7770d; }
+  .theme-amp .proc-tag { background: #fdeecf; color: #b7770d; }
+  .theme-amp .proc-title { color: #7d4e00; }
+  .theme-amp .phase-label { background: #fdeecf; color: #b7770d; }
+  .theme-amp .steps-table th { background: #b7770d; color: white; }
+  .theme-amp .steps-table tbody tr:nth-child(odd) { background: #fffaf3; }
+  .theme-amp .steps-table tbody tr:nth-child(even) { background: #fdeecf; }
+  .theme-amp .info-box { border-color: #b7770d; background: #fffaf3; }
+  .theme-amp .info-box h3 { color: #b7770d; }
+  .theme-amp .info-box ul li::before { color: #b7770d; }
+  .theme-amp .steps-title { color: #7d4e00; }
+  .theme-amp .doc-box { background: #fdeecf; border: 1px solid #f0b27a; }
+  .theme-amp .doc-box h3 { color: #7d4e00; }
+
+  /* 6 Mastectomy */
+  .theme-mast { background: #fff0f5; }
+  .theme-mast .proc-header { border-color: #c0392b; }
+  .theme-mast .proc-number { color: #c0392b; }
+  .theme-mast .proc-tag { background: #fde8e6; color: #c0392b; }
+  .theme-mast .proc-title { color: #7b0d00; }
+  .theme-mast .phase-label { background: #fde8e6; color: #c0392b; }
+  .theme-mast .steps-table th { background: #c0392b; color: white; }
+  .theme-mast .steps-table tbody tr:nth-child(odd) { background: #fff5f5; }
+  .theme-mast .steps-table tbody tr:nth-child(even) { background: #fde8e6; }
+  .theme-mast .info-box { border-color: #c0392b; background: #fff5f5; }
+  .theme-mast .info-box h3 { color: #c0392b; }
+  .theme-mast .info-box ul li::before { color: #c0392b; }
+  .theme-mast .steps-title { color: #7b0d00; }
+  .theme-mast .doc-box { background: #fde8e6; border: 1px solid #f1948a; }
+  .theme-mast .doc-box h3 { color: #7b0d00; }
+
+  /* Icon circles */
+  .icon-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.7);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* warning / note callout */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout-warn { background: #fef9e7; border-left: 4px solid #f39c12; color: #7d5a00; }
+  .callout-note { background: #eaf5fb; border-left: 4px solid #3498db; color: #1a4a6b; }
+  .callout-danger { background: #fdedec; border-left: 4px solid #e74c3c; color: #7b0000; }
+
+  /* Two-col layout for equipment + patient */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* key-points strip */
+  .key-strip {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .key-point {
+    background: rgba(255,255,255,0.7);
+    border-radius: 8px;
+    padding: 12px 16px;
+    flex: 1;
+    min-width: 160px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .key-point .kp-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+
+  /* sub-phase header row */
+  .sub-phase {
+    background: rgba(0,0,0,0.06);
+    font-family: 'Fira Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ COVER ═══════════════════════ -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-badge">Umm Al-Qura University · Faculty of Nursing</div>
+  <h1 class="cover-title">Adult Care <span>Nursing II</span><br>Procedure Reference Guide</h1>
+  <p class="cover-subtitle">Clinical Nursing Practices Department — Complete Visual Reference</p>
+  <div class="cover-divider"></div>
+  <div class="cover-toc">
+    <a class="toc-item" href="#proc1"><span class="toc-num">01</span><span class="toc-label">Burn Wound Dressing</span></a>
+    <a class="toc-item" href="#proc2"><span class="toc-num">02</span><span class="toc-label">Male Urinary Catheterization (Insertion)</span></a>
+    <a class="toc-item" href="#proc3"><span class="toc-num">03</span><span class="toc-label">Male Urinary Catheterization (Removal)</span></a>
+    <a class="toc-item" href="#proc4"><span class="toc-num">04</span><span class="toc-label">Diabetic Foot Care</span></a>
+    <a class="toc-item" href="#proc5"><span class="toc-num">05</span><span class="toc-label">Amputation – Residual Limb Care</span></a>
+    <a class="toc-item" href="#proc6"><span class="toc-num">06</span><span class="toc-label">Mastectomy Exercises</span></a>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PROC 1: BURN DRESSING ═══════════════════════ -->
+<div id="proc1" class="procedure theme-burn">
+  <div class="proc-header">
+    <div class="proc-number">01</div>
+    <div class="proc-meta">
+      <span class="proc-tag">Integumentary Care</span>
+      <h2 class="proc-title">Dressing of Burned Site<br><small style="font-size:60%;opacity:.7">Application & Removal</small></h2>
+      <p style="font-size:15px;color:#555;max-width:700px">Burn wound care provided to all patients who sustain <strong>partial- and full-thickness burns</strong>. Goal: reduce bacteria, keep wound bed moist, remove devascularized tissue.</p>
+    </div>
+  </div>
+
+  <!-- Purposes -->
+  <div class="key-strip" style="background:#fdebd0">
+    <div class="key-point"><span class="kp-icon">🦠</span>Reduce bacteria at the site</div>
+    <div class="key-point"><span class="kp-icon">💧</span>Keep wound bed moist</div>
+    <div class="key-point"><span class="kp-icon">✂️</span>Remove devascularized tissue</div>
+  </div>
+
+  <!-- Equipment + Patient -->
+  <div class="two-col">
+    <div class="info-box" style="border-color:#d35400;background:#fef9f5">
+      <h3><span>🧰</span> Equipment</h3>
+      <ul>
+        <li>Analgesics and anxiolytics</li>
+        <li>Sterile warm water</li>
+        <li>Antimicrobial agents (acticoat, flamazine, polysporin)</li>
+        <li>Sterile gauze &amp; Xeroform Petrolatum gauze</li>
+        <li>Burn dressing gauze &amp; gauze rolls</li>
+        <li>Sterile + clean gloves, PPE</li>
+        <li>Chlorhexidine 2% soap (cleansing agent)</li>
+        <li>Dressing tray, sterile basin/bowl</li>
+        <li>Sterile scissors &amp; tweezers</li>
+        <li>Culture swab (as required)</li>
+        <li><em>Face care adds:</em> Sterile NS, cotton tip applicators, tongue depressor</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-color:#d35400;background:#fef9f5">
+      <h3><span>👤</span> Patient Preparation</h3>
+      <ul>
+        <li>Identify the patient</li>
+        <li>Explain the procedure</li>
+        <li>Administer ordered analgesics &amp; anxiolytics</li>
+        <li>Position patient suitably for burned site</li>
+        <li>Obtain consent for wound photography</li>
+        <li>Ensure adequate light &amp; warmth</li>
+        <li>Close curtains/door for privacy</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Safety Measures -->
+  <div class="phase-block">
+    <span class="phase-label">⚠ Safety Measures</span>
+    <table class="steps-table">
+      <thead><tr><th>#</th><th>Step</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td class="step-num">1</td><td>Review physician order</td><td></td></tr>
+        <tr><td class="step-num">2</td><td>Perform hand hygiene</td><td></td></tr>
+        <tr><td class="step-num">3</td><td>Wear gloves; put on PPE if required</td><td></td></tr>
+        <tr><td class="step-num">4</td><td>Adjust bed to comfortable working height</td><td></td></tr>
+        <tr><td class="step-num">5</td><td>Keep burned extremity in functional position</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Implementation -->
+  <div class="steps-section">
+    <h3 class="steps-title">Implementation Steps</h3>
+    <div class="phase-block">
+      <span class="phase-label">III – Implementation</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1</td><td>Assess patient's pain &amp; anxiety; administer analgesic. Allow time for effectiveness.</td><td>To alleviate pain and discomfort</td></tr>
+          <tr><td class="step-num">2</td><td>Assemble equipment on dressing table; arrange supplies on sterile field.</td><td>Improves efficiency and timely completion</td></tr>
+          <tr><td class="step-num">3</td><td>Maintain warm environment (warming blanket / Bair Hugger / heating lamps if needed).</td><td>Preserves body temperature; hemodynamic &amp; metabolic stability. Morbidity ↑ each degree below normal.</td></tr>
+          <tr><td class="step-num">4</td><td>Obtain assistance of second nurse and involved health care professionals.</td><td>Burn wound care requires ≥2 nurses for positioning, ROM, pain management, etc.</td></tr>
+          <tr><td class="step-num">5</td><td>Transport patient to procedure location if available/necessary.</td><td>Privacy, positioning, patient comfort</td></tr>
+          <tr><td class="step-num">6</td><td>Ensure appropriate cardiorespiratory monitoring throughout care.</td><td>Analgesic + anxiolytic combo may adversely affect hemodynamic &amp; respiratory status.</td></tr>
+          <tr><td class="step-num">7</td><td>Perform hand hygiene; put on clean gloves, mask, PPE as indicated.</td><td></td></tr>
+          <tr><td class="step-num">8</td><td>Place waterproof sheet under wound site.</td><td></td></tr>
+          <tr><td class="step-num">9</td><td>Remove previous dressing gently; dispose in appropriate waste receptacle. Use NS/water if needed.</td><td>Gentle removal → avoid damaging healing wound. Adhesive remover prevents dressing adhering.</td></tr>
+          <tr><td class="step-num">10</td><td>Assess wound: moisture, granulated tissue, exudates, slough, infection signs. Note color, size, odor, depth, drainage, bleeding, edema, eschar. Consider photograph.</td><td>Excessive moisture → maceration; dry dressing → injures new tissue on removal.</td></tr>
+          <tr><td class="step-num">11</td><td>Remove gloves; perform hand hygiene.</td><td></td></tr>
+          <tr><td class="step-num">12</td><td>Open supplies using sterile technique. Fill sterile basin with sterile water + 2 squirts Chlorhexidine 2% soap (or hydrotherapy bath 75–125 mL Chlorhexidine soap).</td><td>To prevent infection</td></tr>
+          <tr><td class="step-num">13</td><td>Put on sterile gloves.</td><td>Reduces transmission of microorganisms</td></tr>
+          <tr><td class="step-num">14</td><td>Soak sterile burn gauze; cleanse wound removing all debris, loose tissue, slough. <em>Facial burns: cleaned with sterile NS daily; remove old polysporin; cover with generous polysporin ointment.</em></td><td>Gentle cleansing → prevents damage to new epithelial tissue; ↓ bacterial load</td></tr>
+          <tr><td class="step-num">15</td><td>Debride devitalized necrotic tissue by gently removing loose tissue with sterile scissors &amp; tweezers.</td><td>Necrotic tissue = nutrient source for bacteria. Debridement ↓ bacterial burden &amp; antibiotic resistance risk.</td></tr>
+          <tr><td class="step-num">16</td><td>Rinse wound bed with sterile water; pat dry with warm sterile drape.</td><td>Reduces transmission of microorganisms</td></tr>
+          <tr><td class="step-num">17</td><td>Perform hand hygiene; put on new sterile gloves. Call most responsible physician for wound assessment.</td><td>Burn wound precautions minimize cross-contamination.</td></tr>
+          <tr><td class="step-num">18</td><td>Apply antimicrobial agent (acticoat / flamazine / polysporin).</td><td>↓ bacterial load; silver ions in acticoat require moisture to activate.</td></tr>
+          <tr><td class="step-num">19</td><td>Cover wound with Xeroform → lay burn dressing gauze → wrap with roll gauze.</td><td></td></tr>
+          <tr><td class="step-num">20</td><td>Secure dressing with stockinette. Wrap all digits <strong>independently</strong>. Dressing must not restrict movement.</td><td>Maintains ROM for functional outcomes. Independent wrapping prevents webbing between burned areas.</td></tr>
+          <tr><td class="step-num">21</td><td>Discard used supplies; remove PPE; perform hand hygiene.</td><td>Infection control; ↓ microorganism transmission</td></tr>
+          <tr><td class="step-num">22</td><td>Return patient to room if procedure performed in treatment room.</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Documentation -->
+  <div class="doc-box">
+    <h3>📋 Documentation Requirements</h3>
+    <ul class="doc-list">
+      <li>Date and time of procedure</li>
+      <li>Patient &amp; family education</li>
+      <li>Pain &amp; anxiety control; medication effectiveness</li>
+      <li>Location &amp; appearance of wounds</li>
+      <li>Procedures performed (e.g. debridement)</li>
+      <li>Topical agents &amp; dressings applied</li>
+      <li>Team members participating</li>
+      <li>Unexpected outcomes &amp; related treatment</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-sep">· · · PROCEDURE 02 · · ·</div>
+
+<!-- ═══════════════════════ PROC 2: MALE CATHETER INSERTION ═══════════════════════ -->
+<div id="proc2" class="procedure theme-cath-in">
+  <div class="proc-header">
+    <div class="proc-number">02</div>
+    <div class="proc-meta">
+      <span class="proc-tag">Urinary Care</span>
+      <h2 class="proc-title">Insertion of Male<br>Urinary Catheterization</h2>
+      <p style="font-size:15px;color:#555;max-width:700px">Insertion of a catheter (tube) through the urethra into the bladder to withdraw urine, using <strong>aseptic technique</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Types -->
+  <div class="key-strip" style="background:#e3f2fd">
+    <div class="key-point"><span class="kp-icon">🔵</span><strong>Intermittent (Straight)</strong><br><small>Drains bladder 5–10 min</small></div>
+    <div class="key-point"><span class="kp-icon">🔗</span><strong>Indwelling (Foley)</strong><br><small>Remains for continuous drainage</small></div>
+  </div>
+
+  <!-- Objectives -->
+  <div class="info-box" style="border-color:#1565c0;background:#e3f2fd;margin-bottom:24px">
+    <h3><span>🎯</span> Objectives</h3>
+    <ul>
+      <li>Relieve discomfort from bladder distention</li>
+      <li>Manage incontinence when other measures fail</li>
+      <li>Obtain a urine specimen</li>
+      <li>Empty bladder completely prior to surgery</li>
+      <li>Facilitate accurate measurement of urinary output (hourly for critically ill)</li>
+      <li>Assess residual urine if bladder empties incompletely</li>
+      <li>Prevent urine from contacting incision after perineal surgery</li>
+      <li>Intermittent or continuous bladder drainage &amp; irrigation</li>
+    </ul>
+  </div>
+
+  <!-- Equipment + Patient -->
+  <div class="two-col">
+    <div class="info-box" style="border-color:#1565c0;background:#f0f7ff">
+      <h3><span>🧰</span> Equipment (Sterile Kit Contains)</h3>
+      <ul>
+        <li>Sterile gloves + sterile drapes (1 fenestrated)</li>
+        <li>Sterile catheter — 14F–16F with 5–10 mL balloon</li>
+        <li>Sterile disposable urine collection bag</li>
+        <li>Antiseptic cleansing solution + cotton balls/swabs</li>
+        <li>Lubricant + forceps</li>
+        <li>Prefilled syringe with sterile water (for balloon)</li>
+        <li>Sterile basin + sterile specimen container</li>
+        <li>Waterproof disposable pad + clean gloves, PPE</li>
+        <li>Washcloth &amp; warm water (perineal hygiene)</li>
+        <li>Adhesive Foley catheter device / leg strap / tape</li>
+        <li>Clean trolley</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-color:#1565c0;background:#f0f7ff">
+      <h3><span>👤</span> Patient Assessment</h3>
+      <ul>
+        <li>Identify patient; introduce yourself; explain procedure</li>
+        <li>Normal urination habits</li>
+        <li>Activity limitations (hip surgery, spinal injury)</li>
+        <li>Conditions that may contraindicate catheter (urethral strictures, bladder cancer)</li>
+        <li>Bladder fullness (palpation/percussion)</li>
+        <li>Characteristics of urine &amp; skin</li>
+        <li>Allergies (especially latex &amp; iodine)</li>
+        <li>Type &amp; size of prescribed catheter</li>
+        <li>Previous catheterization history</li>
+        <li>Close curtains; adequate light</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Safety Measures -->
+  <div class="phase-block">
+    <span class="phase-label">⚠ Safety Measures</span>
+    <table class="steps-table">
+      <thead><tr><th>#</th><th>Step</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td class="step-num">1</td><td>Review physician description</td><td>Ensures correct intervention for right patient</td></tr>
+        <tr><td class="step-num">2</td><td>Perform hand hygiene</td><td>Prevent spread of microorganisms</td></tr>
+        <tr><td class="step-num">3</td><td>Wear gloves</td><td></td></tr>
+        <tr><td class="step-num">4</td><td>Put on PPE if indicated</td><td>Based on transmission precautions</td></tr>
+        <tr><td class="step-num">5</td><td>Adjust bed to comfortable working height</td><td>Prevents back/muscle strain; promotes good body mechanics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Implementation -->
+  <div class="steps-section">
+    <h3 class="steps-title">Implementation Steps</h3>
+    <div class="phase-block">
+      <span class="phase-label">III – Implementation</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1</td><td>Verify doctor's order.</td><td></td></tr>
+          <tr><td class="step-num">2</td><td>Perform hand hygiene.</td><td></td></tr>
+          <tr><td class="step-num">3</td><td>Put on gloves and PPE if indicated.</td><td></td></tr>
+          <tr><td class="step-num">4</td><td>Position patient supine: legs extended &amp; flat, or knees flexed &amp; legs apart.</td><td>Clear view of urinary meatus; prevents contamination of sterile field.</td></tr>
+          <tr><td class="step-num">5</td><td>Place fluid-impermeable pad on bed between legs and under hips.</td><td>Avoids soiling linens.</td></tr>
+          <tr><td class="step-num">6</td><td>Open outer packaging of insertion kit; place between patient's legs.</td><td>Easy access to supplies.</td></tr>
+          <tr><td class="step-num">7</td><td>Put on clean gloves; wash periurethral area with soap; rinse and dry thoroughly.</td><td>↓ risk of blood/body fluid exposure; ↓ chance of introducing microorganisms into bladder.</td></tr>
+          <tr><td class="step-num">8</td><td>Remove and discard gloves.</td><td>Infection control.</td></tr>
+          <tr><td class="step-num">9</td><td>Perform hand hygiene.</td><td>↓ spread of microorganisms.</td></tr>
+          <tr><td class="step-num">10</td><td>Using sterile no-touch technique, open insertion kit; put on sterile gloves.</td><td>Sterile technique protects patient; prevents transmission of microorganisms.</td></tr>
+          <tr><td class="step-num">11</td><td>Place sterile fenestrated drape over lower abdomen and upper thighs; only genital area exposed.</td><td></td></tr>
+          <tr><td class="step-num">12</td><td>Open antiseptic swabs packet or saturate sterile swabs/cotton balls with antiseptic. Open all supplies while both hands are sterile.</td><td>All supplies must be ready before proceeding.</td></tr>
+          <tr><td class="step-num">13</td><td>Open water-soluble lubricant; deposit into insertion kit tray.</td><td>Lubrication facilitates catheter insertion and reduces tissue trauma.</td></tr>
+          <tr><td class="step-num">14</td><td>Open catheter; place in tray with lubricant. If drainage bag not pre-connected, attach to other end of catheter.</td><td>Facilitates urine drainage; minimizes contamination risk.</td></tr>
+          <tr><td class="step-num">15</td><td>Attach syringe filled with sterile water to balloon inflation port.</td><td>Prevents microtears that increase infection risk.</td></tr>
+          <tr><td class="step-num">16</td><td>Hold penis with nondominant hand. If uncircumcised, retract foreskin. Gently lift and stretch penis to 60°–90° angle.</td><td>Straightens urethra; maintains sterile field.</td></tr>
+          <tr><td class="step-num">17</td><td>Use dominant hand to clean glans with antiseptic swab. Clean in circular motion from urinary meatus outward. Repeat as needed.</td><td></td></tr>
+          <tr><td class="step-num">18</td><td>Instill 5–10 mL of sterile water-soluble lubricant into urethra.</td><td>Prevents trauma to urethral lining; facilitates insertion.</td></tr>
+          <tr><td class="step-num">19</td><td>Hold catheter 2"–3" (5–7.6 cm) from tip; insert lubricated tip into urinary meatus. Ask patient to cough as you insert; instruct deep slow breathing.</td><td>Coughing relaxes sphincter; deep breathing prevents spasms.</td></tr>
+          <tr><td class="step-num">20</td><td>Advance catheter to bifurcation; check for urine flow. If no flow, coworker applies gentle suprapubic pressure. Release foreskin if retracted. <strong>Do NOT force catheter.</strong></td><td>Ensures bladder placement; balloon inflation without damaging urethra. Prevents injury to mucous membranes.</td></tr>
+          <tr><td class="step-num">21</td><td>Once urine flows, inflate balloon with water-filled syringe at inflation port per catheter specifications.</td><td></td></tr>
+          <tr><td class="step-num">22</td><td>Secure catheter with securement device or tape to abdomen or thigh.</td><td>Prevents pressure on urethra at penoscrotal junction; prevents urethrocutaneous fistulas.</td></tr>
+          <tr><td class="step-num">23</td><td>Keep catheter and drainage tube free from kinking; avoid dependent loops.</td><td>Prevents obstruction of urine flow.</td></tr>
+          <tr><td class="step-num">24</td><td>Hang drainage bag below bladder level. <strong>Do NOT place bag on floor.</strong></td><td>Prevents backflow into bladder; facilitates drainage; prevents infection.</td></tr>
+          <tr><td class="step-num">25</td><td>Return bed to lowest position.</td><td>Prevents falls; maintains patient safety.</td></tr>
+          <tr><td class="step-num">26</td><td>Put on clean gloves; obtain urine specimen immediately if needed from drainage bag.</td><td>Catheter system is sterile; immediate specimen = access to sterile system.</td></tr>
+          <tr><td class="step-num">27</td><td>Dispose all used equipment appropriately.</td><td>Prevents spread of microorganisms.</td></tr>
+          <tr><td class="step-num">28</td><td>Remove and discard gloves and PPE; perform hand hygiene.</td><td>↓ risk of infection transmission and contamination.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="doc-box">
+    <h3>📋 Documentation</h3>
+    <ul class="doc-list">
+      <li>Type and size of catheter</li>
+      <li>Amount of fluid to inflate balloon</li>
+      <li>Amount of urine drained</li>
+      <li>Specimen if obtained</li>
+      <li>Unusual urine characteristics</li>
+      <li>Alterations in patient's skin</li>
+      <li>Patient's tolerance</li>
+      <li>Urine on intake &amp; output record</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-sep">· · · PROCEDURE 03 · · ·</div>
+
+<!-- ═══════════════════════ PROC 3: MALE CATHETER REMOVAL ═══════════════════════ -->
+<div id="proc3" class="procedure theme-cath-rm">
+  <div class="proc-header">
+    <div class="proc-number">03</div>
+    <div class="proc-meta">
+      <span class="proc-tag">Urinary Care</span>
+      <h2 class="proc-title">Removal of Male<br>Urinary Catheterization</h2>
+      <p style="font-size:15px;color:#555;max-width:700px">Remove catheter as soon as no longer needed using <strong>clean technique</strong>. Avoid tension to prevent urethral trauma.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-warn">⚠️ <span>A urinary catheter should be removed <strong>as soon as possible</strong> when it is no longer needed. All sterile water must be fully removed from the balloon before removal.</span></div>
+
+  <div class="two-col" style="margin-top:24px">
+    <div class="info-box" style="border-color:#6c3483;background:#faf5ff">
+      <h3><span>🧰</span> Equipment</h3>
+      <ul>
+        <li>Syringe (large enough for balloon volume)</li>
+        <li>Waterproof, disposable pad</li>
+        <li>Disposable gloves</li>
+        <li>Additional PPE as indicated</li>
+        <li>Washcloth and warm water (perineal hygiene post-removal)</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-color:#6c3483;background:#faf5ff">
+      <h3><span>👤</span> Patient Preparation</h3>
+      <ul>
+        <li>Identify patient; introduce yourself</li>
+        <li>Explain the procedure</li>
+        <li>Check medical record for order</li>
+        <li>Assess discharge around urethral meatus</li>
+        <li>Assess urine output (color, amount in drainage bag)</li>
+        <li>Close curtains; adequate light</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <span class="phase-label">⚠ Safety Measures</span>
+    <table class="steps-table">
+      <thead><tr><th>#</th><th>Step</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td class="step-num">1</td><td>Perform hand hygiene</td><td>Hand hygiene &amp; PPE prevent spread of microorganisms</td></tr>
+        <tr><td class="step-num">2</td><td>Wear gloves</td><td></td></tr>
+        <tr><td class="step-num">3</td><td>Adjust bed to comfortable working height (elbow height)</td><td>Prevents back/muscle strain; promotes good body mechanics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="steps-section">
+    <h3 class="steps-title">Implementation Steps</h3>
+    <div class="phase-block">
+      <span class="phase-label">III – Implementation</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1</td><td>Position patient as for catheter insertion. Drape so only catheter area is exposed. Place waterproof pad.</td><td>Positioning allows access. Draping prevents unnecessary exposure &amp; promotes warmth. Waterproof pad protects linen; serves as receptacle for used catheter.</td></tr>
+          <tr><td class="step-num">2</td><td>Remove leg tape or other device securing catheter to thigh/abdomen.</td><td>Permits catheter removal.</td></tr>
+          <tr><td class="step-num">3</td><td>Insert syringe into balloon inflation port. Allow water to come back by gravity, or aspirate entire amount of sterile water.</td><td>All sterile water must be removed to prevent patient injury. Pulling syringe plunger may collapse the inflation lumen.</td></tr>
+          <tr><td class="step-num">4</td><td>Ask patient to take several slow deep breaths. Slowly and gently remove catheter. Place on waterproof pad and wrap in pad.</td><td>Slow deep breathing relaxes sphincter muscles. Slow gentle removal prevents urethral trauma. Waterproof pad prevents contact with catheter.</td></tr>
+          <tr><td class="step-num">5</td><td>Wash and dry perineal area as needed.</td><td>Promotes comfort and appropriate personal hygiene.</td></tr>
+          <tr><td class="step-num">6</td><td>Assist patient to comfortable position; cover with bed linens.</td><td>Provides warmth, comfort, and safety.</td></tr>
+          <tr><td class="step-num">7</td><td>Remove equipment and dispose according to facility policy.</td><td>Proper disposal prevents spread of microorganisms. Observing characteristics ensures accurate documentation.</td></tr>
+          <tr><td class="step-num">8</td><td>Remove gloves and additional PPE if used.</td><td>Reduces risk of infection transmission and contamination.</td></tr>
+          <tr><td class="step-num">9</td><td>Perform hand hygiene.</td><td>Prevents spread of microorganisms.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="doc-box">
+    <h3>📋 Documentation</h3>
+    <ul class="doc-list">
+      <li>Date, time, signature</li>
+      <li>Abnormal urine characteristics</li>
+      <li>Alterations in patient's skin</li>
+      <li>Urine amount on intake &amp; output record</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-sep">· · · PROCEDURE 04 · · ·</div>
+
+<!-- ═══════════════════════ PROC 4: DIABETIC FOOT CARE ═══════════════════════ -->
+<div id="proc4" class="procedure theme-foot">
+  <div class="proc-header">
+    <div class="proc-number">04</div>
+    <div class="proc-meta">
+      <span class="proc-tag">Endocrine / Integumentary</span>
+      <h2 class="proc-title">Diabetic Foot Care</h2>
+      <p style="font-size:15px;color:#555;max-width:700px">A diabetic foot exhibits pathology directly from diabetes mellitus or its chronic complications. Foot care encourages self-care and prevents future problems.</p>
+    </div>
+  </div>
+
+  <div class="key-strip" style="background:#d5f5e3">
+    <div class="key-point"><span class="kp-icon">🦶</span>Specific foot care</div>
+    <div class="key-point"><span class="kp-icon">🔬</span>Prevent neuropathy &amp; calluses</div>
+    <div class="key-point"><span class="kp-icon">🚫</span>Prevent infection &amp; circulatory problems</div>
+    <div class="key-point"><span class="kp-icon">🙋</span>Encourage self-care</div>
+  </div>
+
+  <div class="two-col">
+    <div class="info-box" style="border-color:#1a6b3a;background:#f0faf4">
+      <h3><span>🧰</span> Equipment</h3>
+      <ul>
+        <li>Towel &amp; linen-saver pad/waterproof sheet</li>
+        <li>Pillows &amp; clean gloves</li>
+        <li>Soap &amp; basin (one or two)</li>
+        <li>Warm water</li>
+        <li>Soft nail/cuticle brush &amp; lotion</li>
+        <li>Plastic applicator stick</li>
+        <li>Emery board or nail file</li>
+        <li>Dust water-absorbent powder</li>
+        <li>Body lotion</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-color:#1a6b3a;background:#f0faf4">
+      <h3><span>⚠️</span> Safety Measures</h3>
+      <ul>
+        <li>Wash hands — reduces microorganism transmission</li>
+        <li>Wear gloves — prevents microorganism transmission</li>
+        <li>Adjust bed to comfortable working height — prevents back/muscle strain</li>
+        <li><strong>Check water temperature</strong> before use (thermometer or elbow test)</li>
+        <li><em>Note:</em> DM complications cause ↓ blood flow to extremities + loss of sensory/motor/autonomic nerve function — patient cannot feel heat, cold, pain, pressure.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="steps-section">
+    <h3 class="steps-title">Implementation Steps</h3>
+
+    <!-- A: Daily Wash -->
+    <div class="phase-block">
+      <span class="phase-label">A – Daily Wash &amp; Dry Feet</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1</td><td>Fill basin halfway with warm water.</td><td></td></tr>
+          <tr><td class="step-num">2</td><td>Test water temperature.</td><td></td></tr>
+          <tr><td class="step-num">3</td><td>Place linen-saver pad and towel under patient's feet.</td><td>Avoids contamination from splashing; maintains linen dryness.</td></tr>
+          <tr><td class="step-num">4</td><td>Position basin on pad.</td><td>Ensures procedure safety and ease for patient.</td></tr>
+          <tr><td class="step-num">5</td><td>Insert pillow under knee; cushion basin rim with towel edge.</td><td></td></tr>
+          <tr><td class="step-num">6</td><td>Immerse one foot in basin.</td><td></td></tr>
+          <tr><td class="step-num">7</td><td>Wash with soap; allow to soak ~10 min (unless peripheral neuropathy or PVD present).</td><td></td></tr>
+          <tr><td class="step-num">8</td><td>Clean gently under fingernails with plastic applicator while immersed.</td><td>Removes debris that harbors microorganisms.</td></tr>
+          <tr><td class="step-num">9</td><td>Use soft cuticle/nail brush to clean around cuticles.</td><td>Prevents inflammation and injury to cuticles.</td></tr>
+          <tr><td class="step-num">10</td><td>Rinse foot after soaking.</td><td></td></tr>
+          <tr><td class="step-num">11</td><td>Remove foot from basin; place on towel.</td><td></td></tr>
+          <tr><td class="step-num">12</td><td>Dry foot thoroughly, <strong>especially between toes</strong>.</td><td>Area prone to fungal infections.</td></tr>
+          <tr><td class="step-num">13</td><td>Empty basin; refill with warm water; clean and soak other foot.</td><td></td></tr>
+          <tr><td class="step-num">14</td><td>Apply body lotion to dry skin, <strong>OR</strong> lightly dust water-absorbent powder between toes. <strong>Do NOT apply lotion between toes.</strong></td><td>Prevents cracking &amp; dryness; lotion between toes ↑ moisture and infection risk.</td></tr>
+          <tr><td class="step-num">15</td><td>Remove and clean all equipment; dispose of it.</td><td>Keeps client's environment clean.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- B: Daily Examination -->
+    <div class="phase-block" style="margin-top:24px">
+      <span class="phase-label">B – Daily Examination of Diabetic Patient's Feet</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1</td><td>Wash hands.</td><td>Follow infection control.</td></tr>
+          <tr><td class="step-num">2</td><td>Wear clean gloves.</td><td>Prevents transmission of microorganisms.</td></tr>
+          <tr><td class="step-num">3</td><td>Check tops and bottoms of feet (have someone else check if patient cannot see).</td><td>Inspect daily for blisters, cuts, scratches, redness, or discoloration.</td></tr>
+          <tr><td class="step-num">4</td><td>Check for dry, cracked skin.</td><td></td></tr>
+          <tr><td class="step-num">5</td><td>Look for blisters, cuts, scratches, or other sores.</td><td></td></tr>
+          <tr><td class="step-num">6</td><td>Check for redness, increased warmth, or tenderness when touching any area of feet.</td><td></td></tr>
+          <tr><td class="step-num">7</td><td>Check for ingrown toenails, corns, and calluses. If blister/sore from shoes → do <strong>NOT pop it</strong>.</td><td>Prevents ingrown toenails if corners are not rounded or sides cut.</td></tr>
+          <tr><td class="step-num">8</td><td>Apply bandages; wear different pair of shoes.</td><td></td></tr>
+          <tr><td class="step-num">9</td><td>Wear cotton socks; change them daily.</td><td>Socks should have no raised seams or folds — can cause irritation &amp; superficial skin trauma.</td></tr>
+          <tr><td class="step-num">10</td><td>Buy well-fitting, comfortable socks and shoes.</td><td>Improperly fitted shoes may injure feet. Leather allows air circulation. Plastic causes perspiration → fungal infections, rashes, blisters.</td></tr>
+          <tr><td class="step-num">11</td><td>Before putting on shoes, check for foreign objects, torn linings, protruding nails.</td><td>To prevent injuries.</td></tr>
+          <tr><td class="step-num">12</td><td>Regular check of blood glucose level.</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- C: Toenail Care -->
+    <div class="phase-block" style="margin-top:24px">
+      <span class="phase-label">C – Care of Toenails</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr><td class="step-num">1</td><td>Cut toenails after bathing when they are soft.</td><td>Prevents trauma to surrounding tissue.</td></tr>
+          <tr><td class="step-num">2</td><td>If patient has circulatory problems: <strong>DO NOT cut nails</strong> — file only. Check agency policy.</td><td>Filing only prevents further circulatory compromise.</td></tr>
+          <tr><td class="step-num">3</td><td>Cut toenails <strong>straight across</strong> and smooth with nail file.</td><td>Prevents skin overgrowth at nail edges → ingrown nails/infection. Filing straight across eliminates sharp edges → ↓ injury risk.</td></tr>
+          <tr><td class="step-num">4</td><td>Avoid cutting into corners of toes. <em>If patient cannot cut nails alone, advise referral to podiatrist.</em></td><td>Prevents ingrown toenail complications.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="doc-box">
+    <h3>📋 Documentation</h3>
+    <ul class="doc-list">
+      <li>Date, time, signature</li>
+      <li>Record procedure and abnormal observations (breaks in skin, inflammation, ulcerations)</li>
+      <li>Report abnormal findings to nurse in charge or healthcare provider</li>
+      <li>Patient response to the procedure</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-sep">· · · PROCEDURE 05 · · ·</div>
+
+<!-- ═══════════════════════ PROC 5: AMPUTATION – RESIDUAL LIMB ═══════════════════════ -->
+<div id="proc5" class="procedure theme-amp">
+  <div class="proc-header">
+    <div class="proc-number">05</div>
+    <div class="proc-meta">
+      <span class="proc-tag">Musculoskeletal / Surgical</span>
+      <h2 class="proc-title">Care of Amputation<br>— Residual Limb</h2>
+      <p style="font-size:15px;color:#555;max-width:700px">Amputation is the surgical removal of all or part of a limb due to circulatory problems, chronic conditions, or catastrophic injury. Post-amputation care includes monitoring drainage, controlling pain, reducing edema, positioning, prescribed exercises, and wrapping &amp; conditioning.</p>
+    </div>
+  </div>
+
+  <div class="key-strip" style="background:#fdeecf">
+    <div class="key-point"><span class="kp-icon">🛡️</span>Protect the limb; reduce swelling</div>
+    <div class="key-point"><span class="kp-icon">🦾</span>Prepare for prosthesis; speed healing</div>
+    <div class="key-point"><span class="kp-icon">💪</span>Maintain muscle strength &amp; prevent contractures</div>
+    <div class="key-point"><span class="kp-icon">🧍</span>Prevent edema &amp; promote independence</div>
+  </div>
+
+  <div class="two-col">
+    <div class="info-box" style="border-color:#b7770d;background:#fffaf3">
+      <h3><span>🧰</span> Equipment – Postoperative</h3>
+      <ul>
+        <li>Gloves &amp; pressure dressing</li>
+        <li>Abdominal pad &amp; overhead trapeze</li>
+        <li>1" (2.5 cm) adhesive tape or bandage clips</li>
+        <li>Trochanter roll (for leg)</li>
+        <li>Elastic residual limb shrinker OR 4" (10 cm) elastic bandage</li>
+        <li>Optional: tourniquet, prescribed skin/wound care products</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-color:#b7770d;background:#fffaf3">
+      <h3><span>🧴</span> Equipment – Ongoing Care</h3>
+      <ul>
+        <li>Mild soap</li>
+        <li>Residual limb socks or athletic tube socks</li>
+        <li>Two washcloths &amp; two towels</li>
+      </ul>
+      <h3 style="margin-top:14px"><span>👤</span> Patient Prep</h3>
+      <ul>
+        <li>Identify patient (≥2 identifiers); introduce yourself</li>
+        <li>Explain procedure to patient AND family</li>
+        <li>Provide privacy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <span class="phase-label">⚠ Safety Measures</span>
+    <table class="steps-table">
+      <thead><tr><th>#</th><th>Step</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td class="step-num">1</td><td>Perform hand hygiene</td><td></td></tr>
+        <tr><td class="step-num">2</td><td>Raise patient's bed to waist level while providing direct care</td><td>Prevents caregiver back strain</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="steps-section">
+    <h3 class="steps-title">Implementation Steps</h3>
+    <div class="phase-block">
+      <span class="phase-label">III – Implementation</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Action</th><th>Rationale</th></tr></thead>
+        <tbody>
+          <tr class="sub-phase"><td colspan="3">1. Routine Postoperative Care</td></tr>
+          <tr><td class="step-num">1</td><td>Perform hand hygiene; put on gloves.</td><td>Standard precautions.</td></tr>
+          <tr><td class="step-num">2</td><td>Frequently assess: respiratory status, level of consciousness, IV infusions, tube patency, vital signs. Provide comfort, pain management, safety.</td><td></td></tr>
+          <tr class="sub-phase"><td colspan="3">2. Monitoring Residual Limb Drainage</td></tr>
+          <tr><td class="step-num">a</td><td>Frequently inspect dressing.</td><td>Assesses amount of blood and drainage.</td></tr>
+          <tr><td class="step-num">b</td><td>Notify practitioner if drainage/blood increases rapidly.</td><td></td></tr>
+          <tr><td class="step-num">c</td><td>If excessive bleeding: apply pressure dressing or compress appropriate pressure points; notify practitioner immediately.</td><td></td></tr>
+          <tr><td class="step-num">d</td><td>Use tourniquet <strong>only as last resort</strong> if bleeding cannot be controlled; notify practitioner.</td><td></td></tr>
+          <tr class="sub-phase"><td colspan="3">3. Positioning the Extremity</td></tr>
+          <tr><td class="step-num">a</td><td>Elevate extremity for first 24–48 hours as ordered.</td><td>↓ Swelling; promotes venous return.</td></tr>
+          <tr><td class="step-num">b</td><td><strong>Arm amputation:</strong> position arm with elbow extended and shoulder abducted.</td><td>Prevents contractures.</td></tr>
+          <tr><td class="step-num">c</td><td><strong>Leg amputation:</strong> elevate foot of bed slightly; place trochanter roll against hip.</td><td>Prevents external rotation.</td></tr>
+          <tr><td class="step-num">d</td><td><strong>Do NOT</strong> place pillow under thigh to flex hip; instruct patient to avoid prolonged sitting.</td><td>Causes hip flexion contracture.</td></tr>
+          <tr><td class="step-num">e</td><td><strong>Below-knee amputation:</strong> maintain knee extension.</td><td>Prevents hamstring muscle contractures.</td></tr>
+          <tr><td class="step-num">f</td><td>After any leg amputation: prone position on firm surface for ≥2 h/day, legs together, no pillows under stomach/hips/knees/residual limb (unless contraindicated).</td><td>Prevents hip flexion, contractures, abduction; stretches flexor muscles.</td></tr>
+          <tr class="sub-phase"><td colspan="3">4. Prescribed Exercises</td></tr>
+          <tr><td class="step-num">a</td><td><strong>Arm amputation:</strong> encourage exercise of remaining arm.</td><td>Prevents muscle contractures.</td></tr>
+          <tr><td class="step-num">b</td><td>Help patient perform isometric and ROM exercises for both shoulders.</td><td>Prosthesis use requires both shoulders.</td></tr>
+          <tr><td class="step-num">c</td><td>Support patient at waist during balancing exercises.</td><td></td></tr>
+          <tr><td class="step-num">d</td><td>Exercise both affected and unaffected limbs.</td><td>Maintains muscle tone; increases strength.</td></tr>
+          <tr><td class="step-num">e</td><td><strong>Leg amputation:</strong> push-ups (sitting position, arms at sides) or pull-ups on overhead trapeze.</td><td>Strengthens arms, shoulders, back in preparation for crutches.</td></tr>
+          <tr class="sub-phase"><td colspan="3">5. Wrapping &amp; Conditioning Residual Limb</td></tr>
+          <tr><td class="step-num">a</td><td>Apply elastic residual limb shrinker to prevent edema and shape limb for prosthesis.</td><td></td></tr>
+          <tr><td class="step-num">b</td><td>Wrap so limb narrows toward distal end.</td><td>Ensures comfort when wearing prosthesis.</td></tr>
+          <tr><td class="step-num">c</td><td>If no shrinker available: wrap with 4" elastic bandage stretched to ~2/3 max length, diagonally, greatest pressure distally.</td><td></td></tr>
+          <tr><td class="step-num">d</td><td>Secure with clips or adhesive tape. Cover residual limb smoothly.</td><td>Wrinkles or exposed areas encourage skin breakdown.</td></tr>
+          <tr><td class="step-num">e</td><td><strong>Arm amputation:</strong> use 4" elastic bandage; figure-eight turns; pass wrap across back and shoulders to anchor.</td><td></td></tr>
+          <tr><td class="step-num">f</td><td>If patient experiences throbbing after wrapping → remove bandage immediately; reapply less tightly.</td><td>Throbbing = impaired circulation.</td></tr>
+          <tr><td class="step-num">g</td><td>Unwrap every 4–6 hours for first 2 postoperative days; then at least once daily.</td><td></td></tr>
+          <tr><td class="step-num">h</td><td>Assess for infection, skin irritation/breakdown. Check color, temperature, most-proximal pulse before rewrapping. Compare with other extremity. Report to practitioner.</td><td></td></tr>
+          <tr><td class="step-num">i</td><td>After removing bandage to rewrap: massage residual limb gently, always pushing <strong>toward</strong> suture line.</td><td>Massage stimulates circulation; prevents scar tissue adhering to bone.</td></tr>
+          <tr><td class="step-num">j</td><td>Perform residual limb skin and wound care as needed and prescribed.</td><td></td></tr>
+          <tr><td class="step-num">k</td><td>When healing begins: instruct patient to push residual limb against pillow → padded chair → hard chair progressively.</td><td>Conditioning helps patient adjust to pressure and sensation in residual limb.</td></tr>
+          <tr class="sub-phase"><td colspan="3">6. Caring for the Healed Residual Limb</td></tr>
+          <tr><td class="step-num">a</td><td>Have patient wear elastic bandage 24 h/day except while bathing.</td><td>Shapes residual limb.</td></tr>
+          <tr><td class="step-num">b</td><td>Bathe residual limb but <strong>never shave it</strong>. Bathe at end of day. Do not soak for long periods.</td><td>Warm water may cause swelling → prosthesis reapplication difficult.</td></tr>
+          <tr><td class="step-num">c</td><td>Avoid lotions, oils, or creams unless prescribed.</td><td>May clog follicles → ↑ infection risk.</td></tr>
+          <tr><td class="step-num">d</td><td>Inspect for redness, swelling, irritation, and calluses. Report to practitioner.</td><td></td></tr>
+          <tr><td class="step-num">e</td><td>Patient to avoid putting weight on residual limb.</td><td>Skin should be firm but not taut over bony end.</td></tr>
+          <tr><td class="step-num">f</td><td>Continue muscle-strengthening exercises.</td><td>Builds strength needed to control prosthesis.</td></tr>
+          <tr><td class="step-num">g</td><td>Change and wash elastic bandages or sock every day.</td><td>Prevents excessive perspiration → skin breakdown.</td></tr>
+          <tr><td class="step-num">h</td><td>Wash elastic bandages in warm water with gentle non-detergent soap; lay flat on towel to dry. Do not machine wash/dry.</td><td>Machine washing/drying may shrink elastic bandages.</td></tr>
+          <tr class="sub-phase"><td colspan="3">7. Completing the Procedure</td></tr>
+          <tr><td class="step-num">a</td><td>Remove and discard gloves.</td><td></td></tr>
+          <tr><td class="step-num">b</td><td>Perform hand hygiene.</td><td></td></tr>
+          <tr><td class="step-num">c</td><td>Return bed to lowest position.</td><td>Prevents falls; maintains patient safety.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="doc-box">
+    <h3>📋 Documentation</h3>
+    <ul class="doc-list">
+      <li>Date and time</li>
+      <li>Procedures performed (all postoperative care)</li>
+      <li>Amount and type of drainage</li>
+      <li>Presence and appearance of any drains</li>
+      <li>Condition of dressing; need for reinforcement</li>
+      <li>Appearance of suture line and surrounding tissue</li>
+      <li>Pain assessment and management</li>
+      <li>Signs of skin irritation or infection/complications</li>
+      <li>Nursing actions taken</li>
+      <li>Patient's tolerance of exercises</li>
+      <li>Patient's psychological reaction to amputation</li>
+    </ul>
+  </div>
+</div>
+
+<div class="page-sep">· · · PROCEDURE 06 · · ·</div>
+
+<!-- ═══════════════════════ PROC 6: MASTECTOMY EXERCISES ═══════════════════════ -->
+<div id="proc6" class="procedure theme-mast">
+  <div class="proc-header">
+    <div class="proc-number">06</div>
+    <div class="proc-meta">
+      <span class="proc-tag">Oncology / Rehabilitation</span>
+      <h2 class="proc-title">Mastectomy Exercises</h2>
+      <p style="font-size:15px;color:#555;max-width:700px">Exercise assists post-mastectomy patients to regain function, range of motion, and increase quality of life.</p>
+    </div>
+  </div>
+
+  <div class="key-strip" style="background:#fde8e6">
+    <div class="key-point"><span class="kp-icon">💊</span>Decrease pain</div>
+    <div class="key-point"><span class="kp-icon">🩸</span>Increase blood circulation</div>
+    <div class="key-point"><span class="kp-icon">💪</span>Increase muscular strength</div>
+    <div class="key-point"><span class="kp-icon">🦴</span>Prevent joint stiffness &amp; contractures</div>
+    <div class="key-point"><span class="kp-icon">🔄</span>Restore full ROM — arms &amp; shoulder</div>
+  </div>
+
+  <div class="two-col">
+    <div class="info-box" style="border-color:#c0392b;background:#fff5f5">
+      <h3><span>🧰</span> Equipment</h3>
+      <ul>
+        <li>Light rope</li>
+        <li>Rod / broom stick</li>
+        <li>Curtain rod</li>
+      </ul>
+    </div>
+    <div class="info-box" style="border-color:#c0392b;background:#fff5f5">
+      <h3><span>👤</span> Patient Preparation</h3>
+      <ul>
+        <li>Check doctor's order (ensure exercise not contraindicated)</li>
+        <li>Explain procedure to gain cooperation &amp; allow preparation time</li>
+        <li>Administer analgesia medication if ordered</li>
+        <li>Encourage patient to take hot bath and wear loose-fitting clothes</li>
+        <li>Warm, private environment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase-block">
+    <span class="phase-label">⚠ Safety Measures</span>
+    <table class="steps-table">
+      <thead><tr><th>#</th><th>Step</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td class="step-num">1</td><td>Wash hands</td><td>Reduces transmission of microorganism</td></tr>
+        <tr><td class="step-num">2</td><td>Elevate bed side rails; review physician description</td><td>Avoids patient fall</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="steps-section">
+    <h3 class="steps-title">Exercise Implementation</h3>
+    <div class="phase-block">
+      <span class="phase-label">III – Implementation</span>
+      <table class="steps-table">
+        <thead><tr><th>#</th><th class="step-action">Exercise</th><th>Rationale / Goal</th></tr></thead>
+        <tbody>
+          <tr class="sub-phase"><td colspan="3">Exercise 1 – Rod or Broomstick Lifting</td></tr>
+          <tr><td class="step-num">a</td><td>Grasp rod with both hands held ~20 cm apart.</td><td rowspan="4">Allows full range of motion; restores full ROM of arms and shoulder.</td></tr>
+          <tr><td class="step-num">b</td><td>Keeping arms straight, raise rod overhead.</td></tr>
+          <tr><td class="step-num">c</td><td>Bend elbows to lower rod behind the head.</td></tr>
+          <tr><td class="step-num">d</td><td>Reverse the maneuver.</td></tr>
+          <tr class="sub-phase"><td colspan="3">Exercise 2 – Wall Hand Climbing</td></tr>
+          <tr><td class="step-num">a</td><td>Stand facing wall with feet apart; toes as close to wall as possible.</td><td rowspan="4">Increases circulation &amp; muscular strength; prevents elbow and shoulder joint stiffness &amp; contractures; restores full ROM of shoulders and arms.</td></tr>
+          <tr><td class="step-num">b</td><td>Palms slightly bent; place palms on wall at shoulder level.</td></tr>
+          <tr><td class="step-num">c</td><td>By flexing fingers, work hands up the wall until arms are fully extended.</td></tr>
+          <tr><td class="step-num">d</td><td>Reverse process — work hands down to starting point.</td></tr>
+          <tr class="sub-phase"><td colspan="3">Exercise 3 – Rope Turning</td></tr>
+          <tr><td class="step-num">a</td><td>Tie light rope to doorknob.</td><td rowspan="7">Restores abduction and adduction ROM of shoulder joints; prevents frozen shoulder syndrome.</td></tr>
+          <tr><td class="step-num">b</td><td>Stand facing the door.</td></tr>
+          <tr><td class="step-num">c</td><td>Take free end of rope in hand on side of surgery.</td></tr>
+          <tr><td class="step-num">d</td><td>Place other hand on hip.</td></tr>
+          <tr><td class="step-num">e</td><td>Hold rope-holding arm extended, away from body (nearly parallel with floor).</td></tr>
+          <tr><td class="step-num">f</td><td>Turn the rope, making as wide swings as possible.</td></tr>
+          <tr><td class="step-num">g</td><td>Begin slowly at first; speed up later.</td></tr>
+          <tr class="sub-phase"><td colspan="3">Exercise 4 – Pulley Tugging</td></tr>
+          <tr><td class="step-num">a</td><td>Toss light rope over shower curtain rod or doorway curtain rod.</td><td rowspan="5">Restores arm and shoulder joints' full ROM and muscle strength; prevents stiffness; increases blood circulation.</td></tr>
+          <tr><td class="step-num">b</td><td>Stand as nearly under rope as possible.</td></tr>
+          <tr><td class="step-num">c</td><td>Grasp end in each hand.</td></tr>
+          <tr><td class="step-num">d</td><td>Extend arm straight and away from body.</td></tr>
+          <tr><td class="step-num">e</td><td>Pull left arm up by tugging down with right arm; continue in see-saw motion.</td></tr>
+          <tr><td class="step-num">5</td><td>Return equipment.</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="doc-box">
+    <h3>📋 Documentation</h3>
+    <ul class="doc-list">
+      <li>Date, time &amp; signature</li>
+      <li>Patient response to exercise</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="background:var(--navy);color:rgba(255,255,255,0.4);text-align:center;padding:40px;font-family:'Fira Mono',monospace;font-size:11px;letter-spacing:2px">
+  UMM AL-QURA UNIVERSITY · FACULTY OF NURSING · ADULT CARE NURSING II · CLINICAL PROCEDURES REFERENCE
+</div>
+
+</body>
+</html>
